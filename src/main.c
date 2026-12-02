@@ -6,10 +6,11 @@
 #include "bfs.h"
 #include "bipartido.h"
 #include "tempo.h"
+#include "visualizacao.h"
 
 static void uso(const char *prog) {
     printf("uso: %s <pasta_dados> <lista|matriz> <algoritmo>\n", prog);
-    printf("algoritmos: resumo | bipartido | nicho | componentes\n\n");
+    printf("algoritmos: resumo | bipartido | nicho | componentes | visualizar\n\n");
     printf("exemplo: %s dados lista nicho\n", prog);
 }
 
@@ -50,6 +51,19 @@ int main(int argc, char *argv[]) {
     if (!g) {
         printf("erro ao ler o dataset em %s\n", argv[1]);
         return 1;
+    }
+
+    if (strcmp(argv[3], "visualizar") == 0) {
+        int sucesso = exportar_dot(g, "resultados/grafo.dot");
+        grafo_liberar(g);
+
+        if (!sucesso) {
+            fprintf(stderr, "erro ao gerar resultados/grafo.dot\n");
+            return 1;
+        }
+
+        printf("grafo exportado para resultados/grafo.dot\n");
+        return 0;
     }
 
     double t0 = agora_ms();
