@@ -1,0 +1,17 @@
+{
+  "comando": [
+    "C:\\Users\\danih\\pi3b\\bin\\pi3b.exe",
+    "C:\\Users\\danih\\pi3b\\dados",
+    "lista",
+    "clique-gulosa",
+    "--limiar",
+    "1",
+    "--usuarios",
+    "1000",
+    "--saida",
+    "C:\\Users\\danih\\pi3b\\resultados\\fase2\\execucao_local"
+  ],
+  "codigo": 0,
+  "stdout": "modo: auxiliar_limiar   k: 1\nvertices: 1000   arestas: 52855   densidade: 0.105815815816\nclique: 64   estados: 831168\nusuarios_originais: 78 65 368 914 245 703 716 696 855 715 467 765 429 80 6 631 733 543 77 95 154 588 205 45 898 120 513 47 521 337 561 227 254 911 459 530 939 966 826 380 591 482 506 397 556 354 963 980 977 768 764 505 256 859 562 534 313 145 869 807 40 810 549 431\ntempo_ms: 10.517800   preparo_ms: 359.311100   memoria_bytes: 1016080\n",
+  "stderr": ""
+}

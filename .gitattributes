@@ -1,0 +1,2 @@
+scripts/rodar_fase2.sh text eol=lf
+scripts/validar_fase2.sh text eol=lf

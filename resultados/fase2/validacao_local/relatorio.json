@@ -1,0 +1,369 @@
+{
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "data_utc": "2026-12-03T01:37:25.125307+00:00",
+  "testes": [
+    {
+      "teste": "grafo_ponderado",
+      "compilacao": {
+        "comando": [
+          "gcc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-O2",
+          "-Isrc",
+          "tests/teste_grafo_ponderado.c",
+          "src\\agm.c",
+          "src\\bfs.c",
+          "src\\bipartido.c",
+          "src\\clique.c",
+          "src\\fase2.c",
+          "src\\fila.c",
+          "src\\grafo.c",
+          "src\\grafo_ponderado.c",
+          "src\\leitura.c",
+          "src\\projecao.c",
+          "src\\similaridade.c",
+          "src\\tempo.c",
+          "src\\visualizacao.c",
+          "-o",
+          "C:\\Users\\danih\\pi3b\\bin\\teste_grafo_ponderado.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "execucao": {
+        "comando": [
+          "C:\\Users\\danih\\pi3b\\bin\\teste_grafo_ponderado.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "Grafo ponderado: 12 testes passaram.\n",
+        "stderr": ""
+      }
+    },
+    {
+      "teste": "projecao",
+      "compilacao": {
+        "comando": [
+          "gcc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-O2",
+          "-Isrc",
+          "tests/teste_projecao.c",
+          "src\\agm.c",
+          "src\\bfs.c",
+          "src\\bipartido.c",
+          "src\\clique.c",
+          "src\\fase2.c",
+          "src\\fila.c",
+          "src\\grafo.c",
+          "src\\grafo_ponderado.c",
+          "src\\leitura.c",
+          "src\\projecao.c",
+          "src\\similaridade.c",
+          "src\\tempo.c",
+          "src\\visualizacao.c",
+          "-o",
+          "C:\\Users\\danih\\pi3b\\bin\\teste_projecao.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "execucao": {
+        "comando": [
+          "C:\\Users\\danih\\pi3b\\bin\\teste_projecao.exe"
+        ],
+        "status": "bloqueado_ou_indisponivel",
+        "erro": "[WinError 4551] Uma política de Controle de Aplicativo bloqueou este arquivo"
+      }
+    },
+    {
+      "teste": "agm",
+      "compilacao": {
+        "comando": [
+          "gcc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-O2",
+          "-Isrc",
+          "tests/teste_agm.c",
+          "src\\agm.c",
+          "src\\bfs.c",
+          "src\\bipartido.c",
+          "src\\clique.c",
+          "src\\fase2.c",
+          "src\\fila.c",
+          "src\\grafo.c",
+          "src\\grafo_ponderado.c",
+          "src\\leitura.c",
+          "src\\projecao.c",
+          "src\\similaridade.c",
+          "src\\tempo.c",
+          "src\\visualizacao.c",
+          "-o",
+          "C:\\Users\\danih\\pi3b\\bin\\teste_agm.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "execucao": {
+        "comando": [
+          "C:\\Users\\danih\\pi3b\\bin\\teste_agm.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "Teste pequeno: passou; arestas=4 componentes=1 peso_total=34\nTeste desconexo: passou; arestas=4 componentes=3 peso_total=23\nDataset real: vertices=600 arestas_grafo=20781 componentes=1 arestas_floresta=599 peso_total=5391\n",
+        "stderr": ""
+      }
+    },
+    {
+      "teste": "similaridade",
+      "compilacao": {
+        "comando": [
+          "gcc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-O2",
+          "-Isrc",
+          "tests/teste_similaridade.c",
+          "src\\agm.c",
+          "src\\bfs.c",
+          "src\\bipartido.c",
+          "src\\clique.c",
+          "src\\fase2.c",
+          "src\\fila.c",
+          "src\\grafo.c",
+          "src\\grafo_ponderado.c",
+          "src\\leitura.c",
+          "src\\projecao.c",
+          "src\\similaridade.c",
+          "src\\tempo.c",
+          "src\\visualizacao.c",
+          "-o",
+          "C:\\Users\\danih\\pi3b\\bin\\teste_similaridade.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "execucao": {
+        "comando": [
+          "C:\\Users\\danih\\pi3b\\bin\\teste_similaridade.exe"
+        ],
+        "status": "bloqueado_ou_indisponivel",
+        "erro": "[WinError 4551] Uma política de Controle de Aplicativo bloqueou este arquivo"
+      }
+    },
+    {
+      "teste": "clique",
+      "compilacao": {
+        "comando": [
+          "gcc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-O2",
+          "-Isrc",
+          "tests/teste_clique.c",
+          "src\\agm.c",
+          "src\\bfs.c",
+          "src\\bipartido.c",
+          "src\\clique.c",
+          "src\\fase2.c",
+          "src\\fila.c",
+          "src\\grafo.c",
+          "src\\grafo_ponderado.c",
+          "src\\leitura.c",
+          "src\\projecao.c",
+          "src\\similaridade.c",
+          "src\\tempo.c",
+          "src\\visualizacao.c",
+          "-o",
+          "C:\\Users\\danih\\pi3b\\bin\\teste_clique.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "execucao": {
+        "comando": [
+          "C:\\Users\\danih\\pi3b\\bin\\teste_clique.exe"
+        ],
+        "status": "passou",
+        "codigo": 0,
+        "stdout": "Clique exata e gulosa: casos conhecidos e os 1024 grafos de 5 vertices passaram.\nOficial exato 10: V=135 E=0 clique=1 estados=135 tempo_ms=0.127300\nOficial exato 10, gulosa: clique=1 tempo_ms=0.007900\nAuxiliar limiar K=10: V=1500 E=23 clique=4 estados=1515 tempo_ms=3.980400\nAuxiliar limiar K=10, gulosa: clique=4 tempo_ms=0.447800\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "analise_estatica": [
+    {
+      "modulo": "grafo_ponderado",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/grafo_ponderado.c",
+        "-o",
+        "bin/analise_grafo_ponderado.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "modulo": "projecao",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/projecao.c",
+        "-o",
+        "bin/analise_projecao.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "modulo": "agm",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/agm.c",
+        "-o",
+        "bin/analise_agm.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "modulo": "similaridade",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/similaridade.c",
+        "-o",
+        "bin/analise_similaridade.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "modulo": "clique",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/clique.c",
+        "-o",
+        "bin/analise_clique.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "modulo": "fase2",
+      "comando": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "-Isrc",
+        "-fanalyzer",
+        "-c",
+        "src/fase2.c",
+        "-o",
+        "bin/analise_fase2.o"
+      ],
+      "status": "passou",
+      "codigo": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "valgrind": [],
+  "cli": {
+    "comando": [
+      "C:\\Users\\danih\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "tests/teste_cli.py"
+    ],
+    "status": "passou",
+    "codigo": 0,
+    "stdout": "CLI: comandos da Fase I preservados; Fase II, IDs originais, limites e erros passaram.\n",
+    "stderr": ""
+  },
+  "valgrind_disponivel": false,
+  "arquivos_protegidos_alterados": []
+}

@@ -1,0 +1,48 @@
+{
+  "data_utc": "2026-12-03T01:38:26.712806+00:00",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "compilador": "gcc (GCC) 16.2.0",
+  "git_commit": "5fb6d9b65e3ee3a9442c751ef3a8f75af66db114",
+  "executavel": "C:\\Users\\danih\\pi3b\\bin\\pi3b.exe",
+  "executavel_sha256": "a33f60c8e3445679199f03a1759676e12167687b1e549de31bf923d91be2ff9a",
+  "dados_sha256": {
+    "meta.txt": "d1d7ab5212141198e312a590f24ff8d285812fa35c3725047621c54b17f4bcb6",
+    "compras.csv": "77eb89c53c0ea8a69169a9d1925c8e6048a39ba3fc9e5a5b8b9e514902f89987",
+    "produtos.csv": "45c77639a2d4231748ed777648ccc4fb0d2d662bf77d9027477b5daa477508ce",
+    "usuarios.csv": "09f8ff505c957f1a873ff5257c2e814652948df1a957fbdce9c5c96049c9933d"
+  },
+  "repeticoes": 5,
+  "aquecimento": 1,
+  "limite_externo_segundos": 20.0,
+  "produtos": [
+    100,
+    250,
+    400,
+    600
+  ],
+  "usuarios_auxiliares": [
+    50,
+    100,
+    250,
+    500,
+    1000,
+    1500
+  ],
+  "limiares_auxiliares": [
+    10,
+    6,
+    3,
+    1
+  ],
+  "limites_exata": {
+    "10": 1500,
+    "6": 1500,
+    "3": 250,
+    "1": 100
+  },
+  "amostragem": "subgrafos induzidos pelos primeiros N IDs; oficial usa apenas IDs elegiveis",
+  "tempo": "algoritmo C; leitura excluida; construcao registrada separadamente em tempo_preparo_ms",
+  "memoria": "estimativa do grafo de entrada + heap do algoritmo; nao e RSS; exclui leitura, preparo, pilha e alocador",
+  "nao_aplicavel_csv": -1
+}

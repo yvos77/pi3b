@@ -1,0 +1,17 @@
+{
+  "comando": [
+    "C:\\Users\\danih\\pi3b\\bin\\pi3b.exe",
+    "C:\\Users\\danih\\pi3b\\dados",
+    "lista",
+    "clique-exata",
+    "--limiar",
+    "6",
+    "--usuarios",
+    "500",
+    "--saida",
+    "C:\\Users\\danih\\pi3b\\resultados\\fase2\\execucao_local"
+  ],
+  "codigo": 0,
+  "stdout": "modo: auxiliar_limiar   k: 6\nvertices: 500   arestas: 209   densidade: 0.001675350701\nclique: 6   estados: 572\nusuarios_originais: 334 167 161 417 332 226\ntempo_ms: 0.524800   preparo_ms: 233.906900   memoria_bytes: 1258080\n",
+  "stderr": ""
+}
