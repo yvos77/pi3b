@@ -7,10 +7,13 @@
 #include "bipartido.h"
 #include "tempo.h"
 #include "visualizacao.h"
+#include "fase2.h"
 
 static void uso(const char *prog) {
     printf("uso: %s <pasta_dados> <lista|matriz> <algoritmo>\n", prog);
     printf("algoritmos: resumo | bipartido | nicho | componentes | visualizar\n\n");
+    printf("Fase II: projecao | agm | clique-exata | clique-gulosa\n");
+    printf("Clique: oficial por padrao; --limiar K seleciona experimento auxiliar.\n");
     printf("exemplo: %s dados lista nicho\n", prog);
 }
 
@@ -42,6 +45,10 @@ int main(int argc, char *argv[]) {
     if (argc < 4) {
         uso(argv[0]);
         return 1;
+    }
+
+    if (fase2_eh_comando(argv[3])) {
+        return fase2_executar(argc, argv);
     }
 
     int tipo = strcmp(argv[2], "matriz") == 0 ? MATRIZ : LISTA;
