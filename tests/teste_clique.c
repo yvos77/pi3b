@@ -48,6 +48,14 @@ static void conferir(GrafoSimilaridade *g, int esperado) {
     validar(g, r);
     assert(r->tamanho == esperado);
     assert(g->n == 0 || r->estados > 0);
+    ResultadoClique *gulosa = clique_gulosa(g);
+    validar(g, gulosa);
+    assert(gulosa->tamanho <= r->tamanho);
+    assert(g->n == 0 || gulosa->tamanho >= 1);
+    if (esperado == g->n || esperado <= 1) {
+        assert(gulosa->tamanho == esperado);
+    }
+    clique_liberar(gulosa);
     if (bytes > 0) {
         assert(memcmp(antes, g->matriz, bytes) == 0);
     }
@@ -78,12 +86,26 @@ static void testar_casos_conhecidos(void) {
     adicionar(g, 3, 4); adicionar(g, 3, 5); adicionar(g, 4, 5);
     conferir(g, 3);
     assert(clique_maxima_exata(NULL) == NULL);
+    assert(clique_gulosa(NULL) == NULL);
     GrafoSimilaridade invalido = {0};
     invalido.n = -1;
     assert(clique_maxima_exata(&invalido) == NULL);
+    assert(clique_gulosa(&invalido) == NULL);
     invalido.n = 1;
     assert(clique_maxima_exata(&invalido) == NULL);
+    assert(clique_gulosa(&invalido) == NULL);
     clique_liberar(NULL);
+}
+
+static void testar_gulosa_triangulo(void) {
+    GrafoSimilaridade *g = criar_teste(5);
+    adicionar(g, 0, 1); adicionar(g, 0, 2); adicionar(g, 1, 2);
+    adicionar(g, 2, 3); adicionar(g, 3, 4);
+    ResultadoClique *r = clique_gulosa(g);
+    validar(g, r);
+    assert(r->tamanho == 3);
+    clique_liberar(r);
+    similaridade_liberar(g);
 }
 
 /* Oraculo independente: enumera todos os subconjuntos em grafos de 5 vertices. */
@@ -134,6 +156,12 @@ static void testar_dataset(void) {
     assert(r->tamanho == 1);
     printf("Oficial exato 10: V=%d E=%ld clique=%d estados=%llu tempo_ms=%.6f\n",
            oficial->n, oficial->m, r->tamanho, r->estados, r->tempo_ms);
+    ResultadoClique *gulosa = clique_gulosa(oficial);
+    validar(oficial, gulosa);
+    assert(gulosa->tamanho == 1);
+    printf("Oficial exato 10, gulosa: clique=%d tempo_ms=%.6f\n",
+           gulosa->tamanho, gulosa->tempo_ms);
+    clique_liberar(gulosa);
     clique_liberar(r);
     similaridade_liberar(oficial);
 
@@ -143,6 +171,12 @@ static void testar_dataset(void) {
     validar(auxiliar, r);
     printf("Auxiliar limiar K=10: V=%d E=%ld clique=%d estados=%llu tempo_ms=%.6f\n",
            auxiliar->n, auxiliar->m, r->tamanho, r->estados, r->tempo_ms);
+    gulosa = clique_gulosa(auxiliar);
+    validar(auxiliar, gulosa);
+    assert(gulosa->tamanho <= r->tamanho);
+    printf("Auxiliar limiar K=10, gulosa: clique=%d tempo_ms=%.6f\n",
+           gulosa->tamanho, gulosa->tempo_ms);
+    clique_liberar(gulosa);
     clique_liberar(r);
     similaridade_liberar(auxiliar);
     grafo_liberar(original);
@@ -150,8 +184,9 @@ static void testar_dataset(void) {
 
 int main(void) {
     testar_casos_conhecidos();
+    testar_gulosa_triangulo();
     testar_todos_os_grafos_de_cinco_vertices();
-    puts("Clique exata: casos conhecidos e os 1024 grafos de 5 vertices passaram.");
+    puts("Clique exata e gulosa: casos conhecidos e os 1024 grafos de 5 vertices passaram.");
     testar_dataset();
     return 0;
 }
