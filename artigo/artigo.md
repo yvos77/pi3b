@@ -1,4 +1,4 @@
-# Análise de Grafos Bipartidos em Redes de Consumo: Desempenho e Distância até Produtos de Nicho
+# Análise de Grafos Bipartidos em Redes de Consumo: Distância até Produtos de Nicho, Co-compra e Grupos de Consumidores
 
 **Autores:** Yuri Victor, Pedro Arthur, Danielly Luz, Gabriel Vieira Braga  
 **Instituição:** IESB 
@@ -27,8 +27,21 @@ de consumo, sendo que 98,2% estão a no máximo um salto. Os resultados indicam
 que, apesar da baixa densidade do grafo, produtos de nicho permanecem
 estruturalmente próximos da maior parte dos consumidores.
 
+Na segunda fase, o grafo bipartido foi projetado em uma rede produto-produto
+ponderada, com 600 produtos e 20.781 arestas, na qual o peso indica quantos
+usuários compraram os dois produtos. Sobre essa rede foi calculada a Árvore
+Geradora Máxima pelo algoritmo de Prim, que no grafo completo selecionou 599
+arestas com peso total de 5.391. Também foi construído um grafo de usuários para
+a busca de Clique Máxima, com algoritmo exato e heurística gulosa. No critério
+definido para o problema, usuários com exatamente dez produtos e cestas
+idênticas, os 135 usuários elegíveis não formaram nenhuma aresta, e a Clique
+Máxima tem tamanho 1. Nos 18 casos em que os dois algoritmos foram executados,
+incluindo grafos auxiliares usados para estudar o desempenho, a heurística
+encontrou uma clique do mesmo tamanho que a do algoritmo exato, com tempos
+menores.
+
 **Palavras-chave:** grafos bipartidos; busca em largura; redes de consumo;
-produtos de nicho; lista de adjacência; matriz de adjacência.
+produtos de nicho; projeção de grafos; árvore geradora máxima; clique máxima.
 
 ---
 
@@ -57,10 +70,19 @@ comparação é relevante porque o grafo analisado é esparso e, nesse tipo de
 cenário, a escolha da estrutura de dados pode causar diferenças significativas
 de memória e tempo de execução.
 
-Os objetivos desta etapa são, portanto: verificar computacionalmente a natureza
-bipartida do grafo; analisar sua conectividade; calcular a distância dos usuários
-até produtos de nicho; comparar o desempenho de lista e matriz de adjacência; e
-avaliar o crescimento dos algoritmos em amostras progressivamente maiores.
+Os objetivos da primeira fase são, portanto: verificar computacionalmente a
+natureza bipartida do grafo; analisar sua conectividade; calcular a distância dos
+usuários até produtos de nicho; comparar o desempenho de lista e matriz de
+adjacência; e avaliar o crescimento dos algoritmos em amostras progressivamente
+maiores.
+
+A segunda fase muda o foco da relação usuário-produto para as relações dentro de
+cada partição. Do lado dos produtos, interessa saber quais itens costumam ser
+comprados pelas mesmas pessoas, o que leva a uma rede de co-compra e à sua Árvore
+Geradora Máxima. Do lado dos usuários, interessa saber se existem grupos de
+consumidores com exatamente o mesmo comportamento de compra, problema modelado
+como a busca de uma Clique Máxima. Nessa fase também são comparados um algoritmo
+exato e uma heurística para a Clique, em tempo, memória e qualidade da solução.
 
 ---
 
@@ -112,6 +134,46 @@ número de vértices.
 Como o conjunto analisado possui densidade relativamente baixa, a comparação
 entre as duas representações permite observar experimentalmente o impacto dessa
 diferença.
+
+### 2.4 Projeção de um grafo bipartido
+
+A projeção de um grafo bipartido sobre uma de suas partições gera um novo grafo
+contendo somente os vértices dessa partição. Dois vértices são ligados na
+projeção quando possuem pelo menos um vizinho em comum no grafo original.
+
+Neste trabalho, a projeção é feita sobre os produtos. Dois produtos ficam
+conectados quando foram comprados por pelo menos um mesmo usuário, e o peso da
+aresta é o número de usuários que compraram os dois. O peso, portanto, mede a
+força da co-compra: quanto maior, mais forte a relação entre os produtos. Ele não
+representa distância nem custo.
+
+### 2.5 Árvore Geradora Máxima
+
+Uma árvore geradora de um grafo conexo é um subgrafo que contém todos os vértices
+e não possui ciclos. Com V vértices, ela possui exatamente V - 1 arestas. Quando o
+grafo não é conexo, obtém-se uma floresta geradora, com uma árvore para cada
+componente.
+
+A Árvore Geradora Máxima é a árvore geradora com a maior soma possível de pesos.
+O algoritmo de Prim constrói essa árvore a partir de um vértice inicial,
+acrescentando a cada passo a aresta de maior peso que liga a árvore a um vértice
+ainda fora dela. Como na projeção um peso maior significa uma relação de
+co-compra mais forte, a árvore máxima preserva as ligações mais fortes entre os
+produtos usando o menor número possível de arestas.
+
+### 2.6 Clique Máxima
+
+Uma clique é um conjunto de vértices em que todos os pares são adjacentes entre
+si. A Clique Máxima é a maior clique existente no grafo. Encontrá-la é um
+problema NP-difícil, e não se conhece algoritmo que o resolva em tempo polinomial
+no caso geral.
+
+O algoritmo exato utilizado faz uma busca com retrocesso (*backtracking*) e
+descarta ramos que não podem superar a melhor clique já encontrada, o que é
+chamado de poda por cardinalidade. Mesmo com a poda, o tempo é exponencial no
+pior caso. A heurística gulosa constrói cliques escolhendo primeiro os vértices de
+maior grau, a partir de vários pontos de partida. Ela sempre retorna uma clique
+válida, mas não garante que essa clique seja a maior do grafo.
 
 ---
 
@@ -212,9 +274,71 @@ média e desvio-padrão.
 O tempo foi medido com `CLOCK_MONOTONIC`, e a memória foi determinada a partir
 da estrutura de representação utilizada pelo grafo.
 
+### 3.6 Fase II: projeção produto-produto
+
+A projeção foi construída a partir das compras do grafo completo. Para cada
+usuário, todos os pares de produtos comprados por ele recebem uma unidade de
+peso. Compras repetidas do mesmo produto pelo mesmo usuário não alteram o
+resultado. A rede obtida possui 600 produtos e 20.781 arestas ponderadas, com
+densidade de aproximadamente 11,6%.
+
+### 3.7 Fase II: Árvore Geradora Máxima
+
+A Árvore Geradora Máxima foi calculada com o algoritmo de Prim em sua versão de
+custo O(V²) de tempo e O(V) de memória adicional. Quando o subgrafo analisado não
+é conexo, o algoritmo produz uma floresta geradora.
+
+Para avaliar o crescimento do tempo e da memória foram usados quatro tamanhos:
+100, 250, 400 e 600 produtos. Cada tamanho corresponde ao subgrafo induzido pelos
+primeiros N produtos da projeção completa, preservando os pesos originais. Os
+subgrafos são determinísticos e não amostras aleatórias.
+
+### 3.8 Fase II: grafo de usuários para a Clique
+
+O critério oficial definido para o problema considera elegíveis apenas os
+usuários que compraram exatamente dez produtos distintos. Dois usuários elegíveis
+são conectados quando suas cestas de dez produtos são idênticas. A ordem das
+compras e as compras repetidas não alteram a cesta. Nesse grafo, uma clique
+representa um grupo de usuários com exatamente o mesmo comportamento de compra.
+
+Para estudar o desempenho dos algoritmos foram criados também grafos auxiliares
+por limiar. Neles participam todos os usuários, e dois usuários são conectados
+quando compartilham pelo menos K produtos, com K igual a 10, 6, 3 e 1. Quanto
+menor o K, mais denso o grafo. Esses grafos existem somente para a análise de
+complexidade e não são a resposta ao problema de negócio. Foram usados os
+subgrafos induzidos pelos primeiros 50, 100, 250, 500, 1.000 e 1.500 usuários.
+
+Como o algoritmo exato tem custo exponencial, foram definidos antes dos
+experimentos limites de tamanho para sua execução: até 1.500 vértices para K = 10
+e K = 6, até 250 para K = 3 e até 100 para K = 1. Acima desses limites apenas a
+heurística foi executada.
+
+### 3.9 Fase II: protocolo experimental
+
+Cada configuração foi executada cinco vezes. A primeira execução foi descartada
+como aquecimento, e as quatro restantes foram usadas para calcular média e
+desvio-padrão. Cada processo tinha um limite externo de 20 segundos.
+
+O tempo registrado é apenas o do algoritmo, excluindo a leitura dos arquivos e a
+preparação do grafo. A memória é uma estimativa da estrutura de entrada somada ao
+pico de memória alocada pelo algoritmo; ela não corresponde à memória total do
+processo.
+
+Ao todo foram concluídas 235 medições. Outras 35 execuções exatas não foram
+realizadas por estarem acima dos limites definidos no protocolo; elas aparecem
+registradas como não executadas, e não como erro ou estouro de tempo. Nenhum
+caso executado atingiu o limite de 20 segundos. As 215 soluções de Clique
+produzidas foram conferidas quanto à validade dos identificadores e à
+adjacência de todos os pares nas compras originais.
+
+Os tempos da Fase II foram medidos em Windows 11, com GCC 16.2.0 e Python
+3.14.4. Testes adicionais e a verificação de memória foram feitos depois em
+ambiente Linux (WSL). Os tempos de ambientes diferentes não foram misturados nas
+comparações.
+
 ---
 
-## 4. Resultados e Discussão
+## 4. Resultados e Discussão da Fase I
 
 ### 4.1 Verificação estrutural
 
@@ -352,7 +476,140 @@ uso de memória e tempo de execução.
 
 ---
 
-## 5. Conclusão
+## 5. Resultados e Discussão da Fase II
+
+### 5.1 Projeção produto-produto
+
+A projeção do grafo completo resultou em 600 produtos e 20.781 arestas
+ponderadas. A densidade passou de 1,23% no grafo bipartido para cerca de 11,6% na
+projeção. Esse aumento é esperado: um único usuário com dez produtos já gera 45
+pares de produtos ligados entre si, e usuários diferentes que compram o mesmo par
+reforçam o peso daquela aresta.
+
+### 5.2 Árvore Geradora Máxima
+
+A Tabela a seguir apresenta os resultados da AGM para os quatro tamanhos
+avaliados.
+
+| Produtos | Arestas do grafo | Componentes | Arestas da AGM | Peso total |
+|---:|---:|---:|---:|---:|
+| 100 | 580 | 3 | 97 | 451 |
+| 250 | 3.966 | 3 | 247 | 1.895 |
+| 400 | 9.513 | 2 | 398 | 3.351 |
+| 600 | 20.781 | 1 | 599 | 5.391 |
+
+Nos subgrafos de 100, 250 e 400 produtos existe mais de uma componente, e o
+resultado é uma floresta geradora. Em todos os casos o número de arestas
+selecionadas é igual ao número de vértices menos o número de componentes, como
+esperado para uma floresta.
+
+No grafo completo a projeção é conexa. A árvore liga os 600 produtos com
+599 = 600 - 1 arestas e peso total de 5.391. Em média, cada aresta mantida na
+árvore representa cerca de nove usuários em comum. Como foram escolhidas as
+arestas de maior peso, a árvore funciona como um esqueleto das relações de
+co-compra mais fortes do catálogo.
+
+A Figura 6 apresenta o tempo do algoritmo de Prim.
+
+![Tempo da AGM](../resultados/fase2/execucao_local/tempo_agm.png)
+
+**Figura 6 -- Tempo de execução da Árvore Geradora Máxima.**
+
+O tempo médio passou de 0,083 ms com 100 produtos para 1,206 ms com 600
+produtos. A curva cresce mais rápido que o número de vértices, o que é compatível
+com a implementação de custo O(V²).
+
+![Memória da AGM](../resultados/fase2/execucao_local/memoria_agm.png)
+
+**Figura 7 -- Memória estimada da Árvore Geradora Máxima.**
+
+A memória estimada foi de 42.136 bytes para 100 produtos e de 1.452.636 bytes,
+aproximadamente 1,4 MB, para 600 produtos. Esse crescimento acompanha
+principalmente o aumento do número de arestas do grafo de entrada, que passa de
+580 para 20.781.
+
+### 5.3 Clique Máxima no critério oficial
+
+No critério oficial foram encontrados 135 usuários que compraram exatamente dez
+produtos distintos. Nenhum par desses usuários possui a mesma cesta, portanto o
+grafo possui 135 vértices e nenhuma aresta. A Clique Máxima tem tamanho 1, tanto
+no algoritmo exato quanto na heurística.
+
+Esse resultado não indica falha do algoritmo nem falta de dados. O cálculo foi
+feito normalmente sobre o grafo, e a resposta é que, no conjunto de dados
+analisado, não existe nenhum grupo não trivial de usuários com exatamente a mesma
+cesta de dez produtos. Considerando que o catálogo possui 600 produtos, a
+quantidade de cestas diferentes de dez itens é muito grande, e a coincidência
+exata entre consumidores é improvável.
+
+Os tempos médios foram de 0,090 ms para o algoritmo exato e de 0,008 ms para a
+heurística.
+
+### 5.4 Clique Máxima nos grafos auxiliares
+
+Os grafos auxiliares foram usados para observar o comportamento dos algoritmos em
+grafos com arestas. A Tabela a seguir resume o maior caso em que o algoritmo
+exato foi executado para cada limiar, junto com o caso oficial.
+
+| Caso | V | E | Clique exata | Clique gulosa | Exata (ms) | Gulosa (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Oficial: exato 10 | 135 | 0 | 1 | 1 | 0,090 | 0,008 |
+| Auxiliar: K = 10 | 1.500 | 23 | 4 | 4 | 3,370 | 1,155 |
+| Auxiliar: K = 6 | 1.500 | 1.878 | 19 | 19 | 3,968 | 1,381 |
+| Auxiliar: K = 3 | 250 | 656 | 10 | 10 | 0,216 | 0,088 |
+| Auxiliar: K = 1 | 100 | 556 | 12 | 12 | 0,165 | 0,043 |
+
+![Tempo da Clique](../resultados/fase2/execucao_local/tempo_clique.png)
+
+**Figura 8 -- Tempo de execução dos algoritmos de Clique.**
+
+Em todos os 18 casos em que os dois algoritmos foram executados, a heurística
+encontrou uma clique do mesmo tamanho que a solução exata. A heurística também
+foi mais rápida em todos eles, de cerca de 1,8 a 23 vezes.
+
+O custo do algoritmo exato aparece no número de estados explorados pela busca.
+No limiar K = 6, por exemplo, foram explorados 2.062 estados com 1.000 usuários e
+13.166 estados com 1.500 usuários. Foi por esse crescimento que o protocolo
+limitou o tamanho dos grafos em que a busca exata seria executada nos limiares
+mais densos.
+
+![Tamanho da Clique](../resultados/fase2/execucao_local/tamanho_clique.png)
+
+**Figura 9 -- Tamanho das cliques encontradas.**
+
+Nos grafos auxiliares completos de 1.500 usuários com K = 3 e K = 1, apenas a
+heurística foi executada, conforme o protocolo. Ela encontrou cliques de tamanho
+39 e 94, respectivamente. Esses valores são cliques válidas, mas não podem ser
+tratados como a Clique Máxima desses grafos, pois a solução exata não foi
+calculada nesses casos.
+
+![Memória da Clique](../resultados/fase2/execucao_local/memoria_clique.png)
+
+**Figura 10 -- Memória estimada dos algoritmos de Clique.**
+
+A memória também favoreceu a heurística. Com 1.500 usuários, a estimativa foi de
+11.274.080 bytes, cerca de 10,8 MB, para o algoritmo exato, e de 2.274.080 bytes,
+cerca de 2,2 MB, para a heurística. A diferença vem da estrutura auxiliar de
+ordem O(V²) usada pela busca exata, enquanto a heurística usa memória adicional
+O(V).
+
+### 5.5 Testes e verificação
+
+Os módulos da Fase II foram testados separadamente: grafo ponderado, projeção,
+AGM, grafo de similaridade, Clique e interface de linha de comando. O teste da
+Clique incluiu casos conhecidos e todos os 1.024 grafos possíveis de cinco
+vértices, comparando as respostas do algoritmo exato e da heurística. A análise
+estática dos módulos da Fase II não apontou problemas, e as verificações com
+Valgrind no ambiente Linux não encontraram erros de memória.
+
+Os valores principais também foram conferidos de forma independente a partir do
+arquivo de compras: o número de arestas da projeção, os resultados da AGM nos
+quatro tamanhos, os 135 usuários elegíveis sem cestas repetidas e o número de
+arestas dos grafos auxiliares coincidiram com os produzidos pelo sistema.
+
+---
+
+## 6. Conclusão
 
 Este trabalho modelou uma rede de consumo como um grafo bipartido entre usuários
 e produtos e analisou propriedades estruturais e computacionais dessa
@@ -372,13 +629,32 @@ populares não estão distantes da rede principal de consumidores. Todos os 1.50
 usuários alcançam algum produto de nicho em no máximo dois saltos de consumo e
 98,2% estão a no máximo um salto.
 
+Na segunda fase, a projeção produto-produto transformou as compras em uma rede de
+co-compra com 600 produtos e 20.781 arestas ponderadas. A Árvore Geradora Máxima
+dessa rede ligou todos os produtos com 599 arestas e peso total de 5.391,
+mantendo apenas as relações de co-compra mais fortes. Essa estrutura pode servir
+de base para agrupar produtos ou sugerir itens relacionados.
+
+Na busca por grupos de consumidores idênticos, o critério oficial não encontrou
+nenhum par de usuários com a mesma cesta de dez produtos, e a Clique Máxima tem
+tamanho 1. O resultado mostra que, neste conjunto de dados, comportamentos de
+compra exatamente iguais não ocorrem, mesmo entre usuários com a mesma
+quantidade de produtos.
+
+Nos casos comparados, a heurística gulosa encontrou cliques do mesmo tamanho
+que as do algoritmo exato, gastando menos tempo e menos memória. Ainda assim, ela não oferece garantia de optimalidade, e por isso as
+cliques de tamanho 39 e 94 encontradas nos grafos mais densos são tratadas
+apenas como soluções válidas.
+
 Assim, os resultados indicam que a modelagem por grafos permite observar não
 apenas a popularidade direta dos produtos, mas também sua posição relativa na
-estrutura de consumo. Essa perspectiva pode ser útil em estudos futuros sobre
-recomendação, descoberta de produtos e identificação de padrões de consumo.
+estrutura de consumo e as relações de co-compra entre eles. Essa perspectiva pode
+ser útil em estudos futuros sobre recomendação, descoberta de produtos e
+identificação de padrões de consumo.
 
 Como trabalhos futuros, podem ser avaliados conjuntos maiores, diferentes
-critérios de classificação de nicho e outras métricas de grafos, como
+critérios de classificação de nicho, critérios de similaridade entre usuários
+menos rígidos que a cesta idêntica e outras métricas de grafos, como
 centralidade, comunidades e caminhos entre grupos específicos de consumidores.
 
 ---
