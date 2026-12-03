@@ -62,7 +62,8 @@ ResultadoAGM *agm_maxima(const GrafoPonderado *g) {
             /* Sem candidato positivo: inicia Prim na proxima componente. */
             resultado->n_componentes++;
         } else {
-            if (resultado->peso_total > LLONG_MAX - melhor_peso[u]) {
+            if (resultado->arestas == NULL ||
+                resultado->peso_total > LLONG_MAX - melhor_peso[u]) {
                 goto erro;
             }
 
