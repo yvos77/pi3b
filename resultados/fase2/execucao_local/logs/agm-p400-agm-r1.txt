@@ -1,0 +1,15 @@
+{
+  "comando": [
+    "C:\\Users\\danih\\pi3b\\bin\\pi3b.exe",
+    "C:\\Users\\danih\\pi3b\\dados",
+    "lista",
+    "agm",
+    "--produtos",
+    "400",
+    "--saida",
+    "C:\\Users\\danih\\pi3b\\resultados\\fase2\\execucao_local"
+  ],
+  "codigo": 0,
+  "stdout": "modo: produtos\nvertices: 400   arestas: 9513\ncomponentes: 2   arestas_agm: 398   peso_total: 3351\ntempo_ms: 0.719200   preparo_ms: 2.667000   memoria_bytes: 648436\n",
+  "stderr": ""
+}

@@ -1,0 +1,44 @@
+{
+  "teste": "grafo_ponderado",
+  "compilacao": {
+    "comando": [
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-O2",
+      "-Isrc",
+      "tests/teste_grafo_ponderado.c",
+      "src\\agm.c",
+      "src\\bfs.c",
+      "src\\bipartido.c",
+      "src\\clique.c",
+      "src\\fase2.c",
+      "src\\fila.c",
+      "src\\grafo.c",
+      "src\\grafo_ponderado.c",
+      "src\\leitura.c",
+      "src\\projecao.c",
+      "src\\similaridade.c",
+      "src\\tempo.c",
+      "src\\visualizacao.c",
+      "-o",
+      "C:\\Users\\danih\\pi3b\\bin\\teste_grafo_ponderado.exe"
+    ],
+    "status": "passou",
+    "codigo": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "execucao": {
+    "comando": [
+      "C:\\Users\\danih\\pi3b\\bin\\teste_grafo_ponderado.exe"
+    ],
+    "status": "passou",
+    "codigo": 0,
+    "stdout": "Grafo ponderado: 12 testes passaram.\n",
+    "stderr": ""
+  }
+}

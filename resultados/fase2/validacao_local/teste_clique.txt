@@ -1,0 +1,44 @@
+{
+  "teste": "clique",
+  "compilacao": {
+    "comando": [
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-O2",
+      "-Isrc",
+      "tests/teste_clique.c",
+      "src\\agm.c",
+      "src\\bfs.c",
+      "src\\bipartido.c",
+      "src\\clique.c",
+      "src\\fase2.c",
+      "src\\fila.c",
+      "src\\grafo.c",
+      "src\\grafo_ponderado.c",
+      "src\\leitura.c",
+      "src\\projecao.c",
+      "src\\similaridade.c",
+      "src\\tempo.c",
+      "src\\visualizacao.c",
+      "-o",
+      "C:\\Users\\danih\\pi3b\\bin\\teste_clique.exe"
+    ],
+    "status": "passou",
+    "codigo": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "execucao": {
+    "comando": [
+      "C:\\Users\\danih\\pi3b\\bin\\teste_clique.exe"
+    ],
+    "status": "passou",
+    "codigo": 0,
+    "stdout": "Clique exata e gulosa: casos conhecidos e os 1024 grafos de 5 vertices passaram.\nOficial exato 10: V=135 E=0 clique=1 estados=135 tempo_ms=0.127300\nOficial exato 10, gulosa: clique=1 tempo_ms=0.007900\nAuxiliar limiar K=10: V=1500 E=23 clique=4 estados=1515 tempo_ms=3.980400\nAuxiliar limiar K=10, gulosa: clique=4 tempo_ms=0.447800\n",
+    "stderr": ""
+  }
+}

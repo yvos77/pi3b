@@ -1,0 +1,12 @@
+{
+  "medicoes_c": 235,
+  "solucoes_clique_validadas": 215,
+  "grupos_comparados": 25,
+  "ids_originais_validos": true,
+  "pares_adjacentes_conferidos_nas_compras": true,
+  "vinculo_controle_csv_valido": true,
+  "linhas_tempos_conferidas": true,
+  "compras_sha256": "77eb89c53c0ea8a69169a9d1925c8e6048a39ba3fc9e5a5b8b9e514902f89987",
+  "execucoes_sha256_lf": "ce402089b6f9bd3bc2e1a896543e13624e156ea0aff1acdc9efec4351ad7b1f2",
+  "normalizacao_hash_csv": "CRLF convertido para LF para verificacao entre Windows e WSL"
+}
